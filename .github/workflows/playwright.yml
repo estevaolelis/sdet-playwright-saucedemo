@@ -91,10 +91,14 @@ jobs:
           merge-multiple: true
       - name: Merge shards into the HTML report
         run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - name: Restore Allure history
+        run: curl -fsS https://estevaolelis.github.io/sdet-playwright-saucedemo/history.jsonl -o history.jsonl || rm -f history.jsonl
       - name: Generate the Allure report
         run: npx allure generate allure-results --output site/allure
       - name: Assemble the site
-        run: cp -r playwright-report/. site/
+        run: |
+          cp -r playwright-report/. site/
+          cp history.jsonl site/
       - uses: actions/upload-artifact@v4
         with:
           name: test-reports

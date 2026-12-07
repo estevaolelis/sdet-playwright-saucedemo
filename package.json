@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "report:allure": "allure generate allure-results --output allure-report && allure open allure-report",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lockfile:fix": "node -e \"const fs=require('fs');const f='package-lock.json';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replaceAll('https://artifacts.apphub.safran/repository/npm-group/','https://registry.npmjs.org/'))\""
   },
   "repository": {
     "type": "git",
@@ -36,6 +37,7 @@
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "allure": "^3.22.1",
+    "allure-js-commons": "^3.14.0",
     "allure-playwright": "^3.14.0",
     "eslint": "^10.13.0",
     "eslint-plugin-playwright": "^2.12.1",
