@@ -4,7 +4,7 @@ import { LoginPage } from "../pages/LoginPage";
 
 const authFile = "playwright/.auth/standard.json";
 
-setup("authenticate as standard user", async ({ page }) => {
+setup("authenticate as standard user.", async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
