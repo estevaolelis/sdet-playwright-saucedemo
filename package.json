@@ -12,8 +12,7 @@
     "typecheck": "tsc --noEmit",
     "report:allure": "allure generate allure-results --output allure-report && allure open allure-report",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lockfile:fix": "node -e \"const fs=require('fs');const f='package-lock.json';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replaceAll('https://artifacts.apphub.safran/repository/npm-group/','https://registry.npmjs.org/'))\""
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
