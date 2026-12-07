@@ -1,4 +1,5 @@
 import { test, expect } from "../../fixtures";
+import { buildBuyer } from "../../utils/factories";
 import { PASSWORD, USERS } from "../../utils/users";
 
 test.describe("problem_user known issues", { tag: ["@regression", "@known-issue"] }, () => {
@@ -61,15 +62,17 @@ test.describe("problem_user known issues", { tag: ["@regression", "@known-issue"
     "checkout form keeps the typed values",
     { annotation: { type: "issue", description: "Typing in Last Name overwrites First Name, and Last Name stays empty" } },
     async ({ inventoryPage, cartPage, checkoutPage, page }) => {
+      const buyer = buildBuyer();
+
       await inventoryPage.addToCart(productName);
       await inventoryPage.header.openCart();
       await cartPage.clickCheckout();
       await expect(page).toHaveURL(/checkout-step-one\.html/);
 
-      await checkoutPage.fillInformation({ firstName: "Test", lastName: "User", postalCode: "12345-000" });
+      await checkoutPage.fillInformation(buyer);
 
-      await expect(checkoutPage.firstName).toHaveValue("Test");
-      await expect(checkoutPage.lastName).toHaveValue("User");
+      await expect(checkoutPage.firstName).toHaveValue(buyer.firstName);
+      await expect(checkoutPage.lastName).toHaveValue(buyer.lastName);
     },
   );
 });

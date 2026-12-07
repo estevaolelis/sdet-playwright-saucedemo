@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures";
 import { parsePrice } from "../utils/price";
+import { buildBuyer } from "../utils/factories";
 
 test.describe("Checkout", { tag: "@regression" }, () => {
   const productName = "Sauce Labs Backpack";
@@ -18,11 +19,7 @@ test.describe("Checkout", { tag: "@regression" }, () => {
 
     await cartPage.clickCheckout();
     await expect(page).toHaveURL(/checkout-step-one\.html/);
-    await checkoutPage.fillInformation({
-      firstName: "Test",
-      lastName: "User",
-      postalCode: "12345-000",
-    });
+    await checkoutPage.fillInformation(buildBuyer());
     await checkoutPage.clickContinue();
 
     await expect(page).toHaveURL(/checkout-step-two\.html/);
@@ -54,11 +51,7 @@ test.describe("Checkout", { tag: "@regression" }, () => {
 
     await inventoryPage.header.openCart();
     await cartPage.clickCheckout();
-    await checkoutPage.fillInformation({
-      firstName: "Test",
-      lastName: "User",
-      postalCode: "12345-000",
-    });
+    await checkoutPage.fillInformation(buildBuyer());
     await checkoutPage.clickContinue();
     await expect(page).toHaveURL(/checkout-step-two\.html/);
     await expect(checkoutOverviewPage.itemNames).toHaveText(productNames);
@@ -78,12 +71,10 @@ test.describe("Checkout", { tag: "@regression" }, () => {
       await expect(page).toHaveURL(/checkout-step-one\.html/);
     });
 
-    const validInfo = { firstName: "Test", lastName: "User", postalCode: "12345-000" };
-
     const invalidCases = [
-      { name: "first name", info: { ...validInfo, firstName: "" }, error: "Error: First Name is required" },
-      { name: "last name", info: { ...validInfo, lastName: "" }, error: "Error: Last Name is required" },
-      { name: "postal code", info: { ...validInfo, postalCode: "" }, error: "Error: Postal Code is required" },
+      { name: "first name", info: buildBuyer({ firstName: "" }), error: "Error: First Name is required" },
+      { name: "last name", info: buildBuyer({ lastName: "" }), error: "Error: Last Name is required" },
+      { name: "postal code", info: buildBuyer({ postalCode: "" }), error: "Error: Postal Code is required" },
     ];
 
     for (const { name, info, error } of invalidCases) {

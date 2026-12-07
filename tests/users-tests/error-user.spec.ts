@@ -1,4 +1,5 @@
 import { test, expect } from "../../fixtures";
+import { buildBuyer } from "../../utils/factories";
 import { PASSWORD, USERS } from "../../utils/users";
 
 test.describe("error_user known issues", { tag: ["@regression", "@known-issue"] }, () => {
@@ -37,20 +38,22 @@ test.describe("error_user known issues", { tag: ["@regression", "@known-issue"] 
   });
 
   test.describe("checkout", () => {
+    const buyer = buildBuyer();
+    
     test.beforeEach(async ({ inventoryPage, cartPage, checkoutPage, page }) => {
       await inventoryPage.addToCart(productName);
       await inventoryPage.header.openCart();
       await cartPage.clickCheckout();
       await expect(page).toHaveURL(/checkout-step-one\.html/);
 
-      await checkoutPage.fillInformation({ firstName: "Test", lastName: "User", postalCode: "12345-000" });
+      await checkoutPage.fillInformation(buyer);
     });
 
     test.fail(
       "form keeps the typed last name",
       { annotation: { type: "issue", description: "The Last Name field ignores typing, yet the form still lets the user continue" } },
       async ({ checkoutPage }) => {
-        await expect(checkoutPage.lastName).toHaveValue("User");
+        await expect(checkoutPage.lastName).toHaveValue(buyer.lastName);
       },
     );
 
