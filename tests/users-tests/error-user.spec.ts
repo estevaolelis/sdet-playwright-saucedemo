@@ -39,7 +39,7 @@ test.describe("error_user known issues", { tag: ["@regression", "@known-issue"] 
 
   test.describe("checkout", () => {
     const buyer = buildBuyer();
-    
+
     test.beforeEach(async ({ inventoryPage, cartPage, checkoutPage, page }) => {
       await inventoryPage.addToCart(productName);
       await inventoryPage.header.openCart();
