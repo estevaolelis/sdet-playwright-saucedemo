@@ -133,7 +133,7 @@ A `test.fail()` test passes on **any** failure, not only on the bug. To keep tha
 
 - [ ] More login scenarios (wrong password, empty fields)
 - [ ] Checkout cancel flow
-- [ ] Reuse login with `storageState`
+- [x] Reuse login with `storageState` (the login and access control tests start signed out)
 - [ ] Accessibility and visual regression tests
 - [ ] API tests (in a separate project, since SauceDemo has no public API)
 
